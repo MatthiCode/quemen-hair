@@ -192,6 +192,7 @@ figure { margin: 0; }
   position: relative;
   aspect-ratio: 1085 / 559;
   max-height: calc(100vh - var(--header-h) - 20px);
+  max-height: calc(100svh - var(--header-h) - 20px);
   width: 100%;
   overflow: hidden;
   background: var(--pink-soft);
@@ -330,24 +331,59 @@ figure { margin: 0; }
 /* ------------------------------------------------------------
    Responsive
    ------------------------------------------------------------ */
-@media (max-width: 900px) {
-  :root { --gutter: 20px; }
+/* Tablette / petits laptops : menu burger */
+@media (max-width: 1100px) {
   .nav { display: none; }
   .burger { display: block; }
   .menu { display: flex; }
+}
+
+/* Tablette */
+@media (max-width: 900px) {
+  :root { --gutter: 20px; --header-h: 60px; }
   .logo { font-size: 24px; }
 
-  .hero__frame { aspect-ratio: 4 / 5; }
+  .hero__frame { aspect-ratio: 4 / 3; }
   .hero__progress { bottom: 14px; gap: 14px; }
   .bar { width: 64px; }
 
   .about { grid-template-columns: 1fr; gap: 40px; }
   .about__text { gap: 28px; }
+  .about__p { max-width: 520px; }
   .about__media { aspect-ratio: 4 / 3; }
 
-  .cards { grid-template-columns: 1fr; gap: 72px; max-width: 420px; margin: 0 auto; }
+  .cards { gap: 24px; }
+  .card__label { font-size: 20px; }
 
-  .footer__inner { grid-template-columns: 1fr; gap: 36px; padding-bottom: 56px; }
+  .footer { padding-top: 70px; }
+  .footer__inner { grid-template-columns: 1fr 1fr; gap: 36px; padding-bottom: 56px; }
+  .footer__inner .footer__col:first-child { grid-column: 1 / -1; }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .hero__frame { aspect-ratio: 4 / 5; }
+  .cards { grid-template-columns: 1fr; gap: 72px; max-width: 420px; margin: 0 auto; }
+  .card__label { font-size: 24px; }
+  .page-hero__title { font-size: clamp(38px, 13vw, 64px); }
+  .page-hero__statement { font-size: clamp(24px, 7vw, 34px); margin-top: 40px; }
+  .btn { padding: 14px 32px 15px; }
+  .form .btn { justify-self: stretch; text-align: center; }
+  .field input, .field textarea { font-size: 18px; }
+  .footer__inner { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 360px) {
+  :root { --gutter: 16px; }
+  .logo { font-size: 21px; }
+  .about__p, .split p { font-size: 16.5px; }
+}
+
+/* Paysage sur téléphone : le hero ne dépasse pas l'écran */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero__frame { aspect-ratio: auto; height: calc(100vh - var(--header-h) - 12px); }
+  .page-hero { padding-top: calc(var(--header-h) + 40px); }
+}
 }
 
 /* Mouvement réduit */
