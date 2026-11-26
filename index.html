@@ -6,28 +6,31 @@
   <title>Quemen'Hair — Salon de coiffure</title>
   <meta name="description" content="Quemen'Hair, salon de coiffure : coloration, coupe homme et coupe femme. Une coupe qui vous ressemble. À en tomber par terre.">
   <meta name="theme-color" content="#ffffff">
+  <script>var r=document.documentElement;r.classList.add('js');try{if(!sessionStorage.getItem('qh'))r.classList.add('first-visit')}catch(e){}</script>
   <link rel="preload" href="vendor/fonts/maven-pro-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body id="top" data-page="index.html">
 
-  <!-- Préchargeur -->
+  <!-- Préchargeur (première visite) -->
   <div class="loader" aria-hidden="true">
     <div class="loader__logo"><span>QUEMEN’HAIR</span></div>
     <div class="loader__bar"><i></i></div>
   </div>
 
+  <!-- Rideau de transition entre les pages -->
+  <div class="curtain" aria-hidden="true"><span>QUEMEN’HAIR</span></div>
+
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
 
-  <!-- En-tête -->
   <header class="header" data-header>
-    <a href="#salon" class="logo" data-scroll-to="#salon" aria-label="Quemen'Hair — accueil">QUEMEN’HAIR</a>
+    <a href="index.html" class="logo" aria-label="Quemen'Hair — accueil">QUEMEN’HAIR</a>
 
     <nav class="nav" aria-label="Navigation principale">
-      <a href="#salon" class="nav__link" data-scroll-to="#salon"><span data-text="Salon">Salon</span></a>
-      <a href="#prestations" class="nav__link" data-scroll-to="#prestations"><span data-text="Produits">Produits</span></a>
-      <a href="#histoire" class="nav__link" data-scroll-to="#histoire"><span data-text="Histoire">Histoire</span></a>
-      <a href="#contact" class="nav__link" data-scroll-to="#contact"><span data-text="Nous rejoindre">Nous rejoindre</span></a>
+      <a href="salon.html" class="nav__link"><span data-text="Salon">Salon</span></a>
+      <a href="produits.html" class="nav__link"><span data-text="Produits">Produits</span></a>
+      <a href="histoire.html" class="nav__link"><span data-text="Histoire">Histoire</span></a>
+      <a href="rejoindre.html" class="nav__link"><span data-text="Nous rejoindre">Nous rejoindre</span></a>
     </nav>
 
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
@@ -35,20 +38,19 @@
     </button>
   </header>
 
-  <!-- Menu mobile -->
   <div class="menu" id="menu" aria-hidden="true">
     <nav class="menu__nav" aria-label="Menu mobile">
-      <a href="#salon" data-scroll-to="#salon"><span>Salon</span></a>
-      <a href="#prestations" data-scroll-to="#prestations"><span>Produits</span></a>
-      <a href="#histoire" data-scroll-to="#histoire"><span>Histoire</span></a>
-      <a href="#contact" data-scroll-to="#contact"><span>Nous rejoindre</span></a>
+      <a href="index.html"><span>Accueil</span></a>
+      <a href="salon.html"><span>Salon</span></a>
+      <a href="produits.html"><span>Produits</span></a>
+      <a href="histoire.html"><span>Histoire</span></a>
+      <a href="rejoindre.html"><span>Nous rejoindre</span></a>
     </nav>
-    <a href="#contact" class="btn btn--small" data-scroll-to="#contact"><span class="btn__text">Rendez vous</span></a>
+    <a href="salon.html#rendez-vous" class="btn btn--small"><span class="btn__text">Rendez vous</span></a>
   </div>
 
   <main>
-    <!-- Hero / slider -->
-    <section class="hero" id="salon" aria-label="Le salon">
+    <section class="hero" aria-label="Le salon">
       <div class="hero__frame">
         <div class="hero__slides">
           <figure class="slide is-active">
@@ -58,7 +60,6 @@
             <img src="assets/img/equipe.jpg" alt="Une coiffeuse de l'équipe réalise une coloration en salon" width="1170" height="585">
           </figure>
         </div>
-
         <div class="hero__progress" role="tablist" aria-label="Choisir une image">
           <button class="bar is-active" role="tab" aria-label="Image 1" aria-selected="true"><i></i></button>
           <button class="bar" role="tab" aria-label="Image 2" aria-selected="false"><i></i></button>
@@ -66,39 +67,34 @@
       </div>
     </section>
 
-    <!-- Qui sommes nous -->
-    <section class="about section" id="histoire">
+    <section class="about section">
       <div class="about__text">
         <h2 class="title" data-split>Qui sommes nous ?</h2>
         <p class="about__p" data-split>Depuis qu’on s’est mis ensemble avec ma femme nous travaillons tout les jours pour pouvoir vous offrir le meilleur. Une coupe qui vous ressemble.</p>
       </div>
-      <div class="about__media" data-reveal>
-        <img src="assets/img/equipe.jpg" alt="L'équipe Quemen'Hair au travail dans le salon" width="1170" height="585" loading="lazy" data-parallax>
+      <div class="media about__media" data-reveal>
+        <img src="assets/img/equipe.jpg" alt="L'équipe Quemen'Hair au travail dans le salon" width="1170" height="585" loading="lazy">
       </div>
     </section>
 
-    <!-- Nos prestations -->
-    <section class="services section" id="prestations">
+    <section class="services section">
       <h2 class="title" data-split>Nos prestations</h2>
-
       <div class="cards">
-        <a href="#contact" class="card" data-scroll-to="#contact" data-cursor="Réserver">
+        <a href="salon.html#rendez-vous" class="card" data-cursor="Réserver">
           <div class="card__media">
             <img src="assets/img/couleur.jpg" alt="Coloration : longueurs châtain avec balayage caramel" width="864" height="1095" loading="lazy">
             <span class="card__shade"></span>
           </div>
           <h3 class="card__label"><span>Couleur</span></h3>
         </a>
-
-        <a href="#contact" class="card" data-scroll-to="#contact" data-cursor="Réserver">
+        <a href="salon.html#rendez-vous" class="card" data-cursor="Réserver">
           <div class="card__media">
             <img src="assets/img/homme.jpg" alt="Coupe homme : dégradé et dessus texturé, en noir et blanc" width="929" height="1024" loading="lazy">
             <span class="card__shade"></span>
           </div>
           <h3 class="card__label"><span>Homme</span></h3>
         </a>
-
-        <a href="#contact" class="card" data-scroll-to="#contact" data-cursor="Réserver">
+        <a href="salon.html#rendez-vous" class="card" data-cursor="Réserver">
           <div class="card__media">
             <img src="assets/img/femme.jpg" alt="Coupe femme : longues ondulations blond cendré" width="864" height="1095" loading="lazy">
             <span class="card__shade"></span>
@@ -106,17 +102,13 @@
           <h3 class="card__label"><span>Femme</span></h3>
         </a>
       </div>
-
       <div class="cta">
-        <a href="#contact" class="btn" data-scroll-to="#contact" data-magnetic>
-          <span class="btn__text">Rendez vous</span>
-        </a>
+        <a href="salon.html#rendez-vous" class="btn" data-magnetic><span class="btn__text">Rendez vous</span></a>
       </div>
     </section>
   </main>
 
-  <!-- Pied de page / Nous rejoindre -->
-  <footer class="footer" id="contact">
+  <footer class="footer">
     <div class="footer__inner">
       <div class="footer__col">
         <p class="footer__logo">QUEMEN’HAIR</p>
@@ -129,7 +121,7 @@
       </div>
       <div class="footer__col">
         <h2 class="footer__title">Nous rejoindre</h2>
-        <p>Envie de rejoindre l’équipe ?<br><a href="mailto:contact@quemenhair.fr?subject=Candidature" class="link">Écrivez-nous</a></p>
+        <p>Envie de rejoindre l’équipe ?<br><a href="rejoindre.html" class="link">Écrivez-nous</a></p>
       </div>
     </div>
     <p class="footer__legal">© <span id="year">2026</span> Quemen’Hair — Tous droits réservés</p>
