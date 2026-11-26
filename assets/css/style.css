@@ -373,7 +373,6 @@ figure { margin: 0; }
    Pages intérieures
    ------------------------------------------------------------ */
 .page-hero { padding: calc(var(--header-h) + clamp(70px, 11vw, 140px)) var(--gutter) 0; }
-.page-hero__kicker { font-size: 17px; color: #b13bb8; margin-bottom: 18px; }
 .page-hero__title { font-size: clamp(44px, 9vw, 130px); font-weight: 500; line-height: 1; letter-spacing: -.01em; }
 .page-hero__intro { margin-top: 36px; max-width: 560px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.4; }
 .page-hero__statement { margin-top: 56px; max-width: 980px; font-size: clamp(26px, 3.6vw, 50px); line-height: 1.18; }
@@ -396,7 +395,7 @@ figure { margin: 0; }
 .plist { border-top: 1px solid var(--ink); }
 .prow {
   position: relative; overflow: hidden; isolation: isolate;
-  display: grid; grid-template-columns: 70px minmax(0, 1.1fr) minmax(0, 1.4fr) 40px;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) 40px;
   gap: 24px; align-items: center;
   padding: 34px 6px;
   border-bottom: 1px solid var(--ink);
@@ -410,7 +409,6 @@ figure { margin: 0; }
 }
 .prow:hover { padding-left: 24px; padding-right: 24px; }
 .prow:hover::before { transform: translateY(0); }
-.prow__n { font-size: 16px; }
 .prow__name { font-size: clamp(24px, 3vw, 38px); line-height: 1.1; }
 .prow__desc { font-size: 17px; line-height: 1.4; max-width: 460px; }
 .prow__arrow { font-size: 28px; text-align: right; transition: transform .6s var(--ease-out); }
@@ -418,8 +416,7 @@ figure { margin: 0; }
 
 /* Valeurs */
 .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(30px, 8vw, 110px); }
-.value { border-top: 1px solid var(--ink); padding-top: 22px; }
-.value__n { font-size: 16px; margin-bottom: 38px; }
+.value { border-top: 1px solid var(--ink); padding-top: 26px; }
 .value h3 { font-size: clamp(24px, 2.4vw, 30px); font-weight: 500; margin-bottom: 14px; }
 .value p { font-size: 17px; line-height: 1.4; max-width: 340px; }
 
@@ -453,8 +450,8 @@ figure { margin: 0; }
   .values { gap: 56px; }
   .infos { gap: 36px; }
   .wide { aspect-ratio: 4 / 3; }
-  .prow { grid-template-columns: 36px 1fr 28px; gap: 12px; padding: 26px 0; }
-  .prow__desc { grid-column: 2 / 3; font-size: 16px; }
-  .prow__arrow { grid-row: 1; grid-column: 3; }
+  .prow { grid-template-columns: 1fr 28px; gap: 12px; padding: 26px 0; }
+  .prow__desc { grid-column: 1 / 2; font-size: 16px; }
+  .prow__arrow { grid-row: 1; grid-column: 2; }
   .prow:hover { padding-left: 10px; padding-right: 10px; }
 }
