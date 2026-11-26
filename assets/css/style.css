@@ -500,3 +500,8 @@ figure { margin: 0; }
 }
 
 .loader__logo { text-align: center; }
+
+/* Évite que les images des cartes soient visibles avant leur animation d'entrée */
+@media (prefers-reduced-motion: no-preference) {
+  .js .card__media { clip-path: inset(100% 0 0 0); }
+}

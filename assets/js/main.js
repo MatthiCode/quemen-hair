@@ -350,6 +350,9 @@
 
     gsap.set(label, { yPercent: 110 });
     gsap.set($(".card__label", card), { overflow: "hidden", paddingBottom: ".12em" });
+    // état de départ posé tout de suite : l'image ne doit pas être visible avant son animation
+    gsap.set(media, { clipPath: "inset(100% 0% 0% 0%)", y: 60 });
+    gsap.set(img, { scale: 1.4 });
 
     ScrollTrigger.create({
       trigger: card,
