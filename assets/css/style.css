@@ -128,6 +128,12 @@ figure { margin: 0; }
   line-height: 1; white-space: nowrap;
   position: relative; display: inline-block;
 }
+.logo { display: inline-flex; align-items: center; gap: 10px; }
+.mark { display: block; width: auto; height: 34px; flex: none; transition: transform .8s var(--ease-out); }
+.logo:hover .mark { transform: rotate(-12deg) scale(1.08); }
+.loader__logo .mark, .curtain .mark { height: clamp(64px, 12vw, 104px); margin: 0 auto 18px; }
+.curtain span { text-align: center; }
+.mark--footer { height: 56px; margin-bottom: 18px; }
 .logo::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px;
   background: var(--pink);
@@ -342,6 +348,7 @@ figure { margin: 0; }
 @media (max-width: 900px) {
   :root { --gutter: 20px; --header-h: 60px; }
   .logo { font-size: 24px; }
+  .mark { height: 30px; }
 
   .hero__frame { aspect-ratio: 4 / 3; }
   .hero__progress { bottom: 14px; gap: 14px; }
@@ -375,7 +382,8 @@ figure { margin: 0; }
 
 @media (max-width: 360px) {
   :root { --gutter: 16px; }
-  .logo { font-size: 21px; }
+  .logo { font-size: 21px; gap: 8px; }
+  .mark { height: 27px; }
   .about__p, .split p { font-size: 16.5px; }
 }
 
@@ -491,3 +499,7 @@ figure { margin: 0; }
   .prow__arrow { grid-row: 1; grid-column: 2; }
   .prow:hover { padding-left: 10px; padding-right: 10px; }
 }
+
+/* Logo : sur le rideau rose, symbole en noir pour rester lisible */
+.curtain .mark { filter: brightness(0); }
+.loader__logo { text-align: center; }
