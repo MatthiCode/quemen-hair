@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quemen'Hair — Salon de coiffure</title>
+  <meta name="description" content="Quemen'Hair, salon de coiffure : coloration, coupe homme et coupe femme. Une coupe qui vous ressemble. À en tomber par terre.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="vendor/fonts/maven-pro-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Préchargeur -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__logo"><span>QUEMEN’HAIR</span></div>
+    <div class="loader__bar"><i></i></div>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+  <!-- En-tête -->
+  <header class="header" data-header>
+    <a href="#salon" class="logo" data-scroll-to="#salon" aria-label="Quemen'Hair — accueil">QUEMEN’HAIR</a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#salon" class="nav__link" data-scroll-to="#salon"><span data-text="Salon">Salon</span></a>
+      <a href="#prestations" class="nav__link" data-scroll-to="#prestations"><span data-text="Produits">Produits</span></a>
+      <a href="#histoire" class="nav__link" data-scroll-to="#histoire"><span data-text="Histoire">Histoire</span></a>
+      <a href="#contact" class="nav__link" data-scroll-to="#contact"><span data-text="Nous rejoindre">Nous rejoindre</span></a>
+    </nav>
+
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+      <i></i><i></i>
+    </button>
+  </header>
+
+  <!-- Menu mobile -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu__nav" aria-label="Menu mobile">
+      <a href="#salon" data-scroll-to="#salon"><span>Salon</span></a>
+      <a href="#prestations" data-scroll-to="#prestations"><span>Produits</span></a>
+      <a href="#histoire" data-scroll-to="#histoire"><span>Histoire</span></a>
+      <a href="#contact" data-scroll-to="#contact"><span>Nous rejoindre</span></a>
+    </nav>
+    <a href="#contact" class="btn btn--small" data-scroll-to="#contact"><span class="btn__text">Rendez vous</span></a>
+  </div>
+
+  <main>
+    <!-- Hero / slider -->
+    <section class="hero" id="salon" aria-label="Le salon">
+      <div class="hero__frame">
+        <div class="hero__slides">
+          <figure class="slide is-active">
+            <img src="assets/img/salon.jpg" alt="L'intérieur du salon Quemen'Hair : fauteuils crème, miroirs en arche et éclairage doux" width="1672" height="941" fetchpriority="high">
+          </figure>
+          <figure class="slide">
+            <img src="assets/img/equipe.jpg" alt="Une coiffeuse de l'équipe réalise une coloration en salon" width="1170" height="585">
+          </figure>
+        </div>
+
+        <div class="hero__progress" role="tablist" aria-label="Choisir une image">
+          <button class="bar is-active" role="tab" aria-label="Image 1" aria-selected="true"><i></i></button>
+          <button class="bar" role="tab" aria-label="Image 2" aria-selected="false"><i></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qui sommes nous -->
+    <section class="about section" id="histoire">
+      <div class="about__text">
+        <h2 class="title" data-split>Qui sommes nous ?</h2>
+        <p class="about__p" data-split>Depuis qu’on s’est mis ensemble avec ma femme nous travaillons tout les jours pour pouvoir vous offrir le meilleur. Une coupe qui vous ressemble.</p>
+      </div>
+      <div class="about__media" data-reveal>
+        <img src="assets/img/equipe.jpg" alt="L'équipe Quemen'Hair au travail dans le salon" width="1170" height="585" loading="lazy" data-parallax>
+      </div>
+    </section>
+
+    <!-- Nos prestations -->
+    <section class="services section" id="prestations">
+      <h2 class="title" data-split>Nos prestations</h2>
+
+      <div class="cards">
+        <a href="#contact" class="card" data-scroll-to="#contact" data-cursor="Réserver">
+          <div class="card__media">
+            <img src="assets/img/couleur.jpg" alt="Coloration : longueurs châtain avec balayage caramel" width="864" height="1095" loading="lazy">
+            <span class="card__shade"></span>
+          </div>
+          <h3 class="card__label"><span>Couleur</span></h3>
+        </a>
+
+        <a href="#contact" class="card" data-scroll-to="#contact" data-cursor="Réserver">
+          <div class="card__media">
+            <img src="assets/img/homme.jpg" alt="Coupe homme : dégradé et dessus texturé, en noir et blanc" width="929" height="1024" loading="lazy">
+            <span class="card__shade"></span>
+          </div>
+          <h3 class="card__label"><span>Homme</span></h3>
+        </a>
+
+        <a href="#contact" class="card" data-scroll-to="#contact" data-cursor="Réserver">
+          <div class="card__media">
+            <img src="assets/img/femme.jpg" alt="Coupe femme : longues ondulations blond cendré" width="864" height="1095" loading="lazy">
+            <span class="card__shade"></span>
+          </div>
+          <h3 class="card__label"><span>Femme</span></h3>
+        </a>
+      </div>
+
+      <div class="cta">
+        <a href="#contact" class="btn" data-scroll-to="#contact" data-magnetic>
+          <span class="btn__text">Rendez vous</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page / Nous rejoindre -->
+  <footer class="footer" id="contact">
+    <div class="footer__inner">
+      <div class="footer__col">
+        <p class="footer__logo">QUEMEN’HAIR</p>
+        <p class="footer__tag">À en tomber par terre</p>
+      </div>
+      <div class="footer__col">
+        <h2 class="footer__title">Rendez vous</h2>
+        <p><a href="tel:+33000000000" class="link">00 00 00 00 00</a></p>
+        <p><a href="mailto:contact@quemenhair.fr" class="link">contact@quemenhair.fr</a></p>
+      </div>
+      <div class="footer__col">
+        <h2 class="footer__title">Nous rejoindre</h2>
+        <p>Envie de rejoindre l’équipe ?<br><a href="mailto:contact@quemenhair.fr?subject=Candidature" class="link">Écrivez-nous</a></p>
+      </div>
+    </div>
+    <p class="footer__legal">© <span id="year">2026</span> Quemen’Hair — Tous droits réservés</p>
+  </footer>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/SplitText.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
