@@ -59,6 +59,8 @@
     });
   };
 
+  window.QH = { lenis, scrollTo }; // utilisé par la visite 3D (visite.js)
+
   /* ----------------------------------------------------------
      Navigation entre les pages (rideau rose)
      ---------------------------------------------------------- */

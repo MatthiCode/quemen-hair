@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=4">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=4">
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 <body id="top" data-page="salon.html">
 
@@ -52,6 +52,7 @@
     <section class="page-hero">
       <h1 class="page-hero__title" data-split>Le salon</h1>
       <p class="page-hero__intro" data-split>Un lieu lumineux et chaleureux, pensé pour que vous preniez le temps de vous faire du bien.</p>
+      <div class="page-hero__cta" data-fade><a href="#visite" class="btn btn--small"><span class="btn__text">Visiter en 3D</span></a></div>
     </section>
 
     <section class="block block--tight">
@@ -77,8 +78,53 @@
       </div>
     </section>
 
+    <section class="block visit" id="visite">
+      <div class="split visit__head">
+        <h2 class="title" data-split>Choisissez votre coiffeur</h2>
+        <p data-fade>Promenez-vous dans le salon : glissez pour regarder autour de vous, touchez le sol pour avancer, et touchez un coiffeur pour découvrir sa fiche.</p>
+      </div>
+
+      <div class="visit__frame">
+        <div class="visit__stage" tabindex="0" role="group" aria-label="Visite 3D du salon. Flèches gauche et droite pour tourner, haut et bas pour avancer ou reculer.">
+          <img class="visit__poster" src="assets/img/salon.jpg" alt="" width="1672" height="941" loading="lazy">
+          <canvas class="visit__canvas" aria-hidden="true"></canvas>
+          <p class="visit__status" role="status"></p>
+          <div class="visit__tags"></div>
+
+          <button type="button" class="visit__full" aria-pressed="false"><span>Plein écran</span></button>
+
+          <nav class="visit__views" aria-label="Se déplacer dans le salon">
+            <button type="button" data-view="entree" aria-current="true">Entrée</button>
+            <button type="button" data-view="coiffeurs">Coiffeurs</button>
+            <button type="button" data-view="bacs">Bacs</button>
+            <button type="button" data-view="produits">Produits</button>
+            <button type="button" data-view="detente">Détente</button>
+          </nav>
+
+          <div class="visit__card" role="region" aria-label="Fiche du coiffeur" hidden>
+            <button type="button" class="visit__close" aria-label="Fermer la fiche"><i></i><i></i></button>
+            <h3 class="visit__name" tabindex="-1"></h3>
+            <p class="visit__role"></p>
+            <p class="visit__text"></p>
+            <ul class="visit__skills"></ul>
+            <div class="visit__actions">
+              <button type="button" class="btn btn--small visit__choose"><span class="btn__text">Choisir</span></button>
+              <button type="button" class="visit__prev" aria-label="Coiffeur précédent">←</button>
+              <button type="button" class="visit__next" aria-label="Coiffeur suivant">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="visit__team" role="group" aria-label="Choisir un coiffeur"></div>
+    </section>
+
     <section class="block page-end" id="rendez-vous">
       <h2 class="title" data-split>Rendez vous</h2>
+      <div class="choice" id="choix" tabindex="-1" hidden>
+        <p>Votre choix : <strong class="choice__name"></strong></p>
+        <p class="choice__links"><a class="choice__mail link" href="mailto:contact@quemenhair.fr">Demander un rendez vous par e-mail</a> <a class="link" href="#visite">Changer de coiffeur</a></p>
+      </div>
       <div class="infos" style="margin-top: 48px">
         <div class="info" data-fade><h3>Adresse</h3><p class="muted">À renseigner</p></div>
         <div class="info" data-fade><h3>Horaires</h3><p class="muted">À renseigner</p></div>
@@ -118,6 +164,7 @@
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/SplitText.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script src="assets/js/main.js?v=5"></script>
+  <script src="assets/js/main.js?v=6"></script>
+  <script src="assets/js/visite.js?v=1"></script>
 </body>
 </html>

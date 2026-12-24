@@ -505,3 +505,98 @@ figure { margin: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .js .card__media { clip-path: inset(100% 0 0 0); }
 }
+
+/* ------------------------------------------------------------
+   Visite 3D du salon
+   ------------------------------------------------------------ */
+.page-hero__cta { margin-top: 36px; }
+.about__visit { font-size: 17.5px; }
+.about__visit a {
+  padding-bottom: 3px;
+  background: linear-gradient(var(--pink), var(--pink)) 0 100% / 100% 3px no-repeat;
+  transition: background-size .5s var(--ease-out);
+}
+.about__visit a:hover { background-size: 100% 100%; }
+
+.visit__head { margin-bottom: 48px; }
+.visit__frame { position: relative; height: min(78vh, 760px); height: min(78svh, 760px); min-height: 440px; background: var(--pink-soft); }
+.visit__stage { position: absolute; inset: 0; overflow: hidden; background: #f1dfd1; }
+.visit__stage.is-full { position: fixed; z-index: 80; }
+.visit-open, .visit-open body { overflow: hidden; }
+.visit__stage:focus-visible { outline-offset: -4px; }
+.visit__poster, .visit__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.visit__poster { object-fit: cover; object-position: 50% 60%; }
+.visit__canvas { opacity: 0; transition: opacity 1s; cursor: grab; touch-action: pan-y; pointer-events: none; }
+.is-ready .visit__canvas { opacity: 1; pointer-events: auto; }
+.is-full .visit__canvas { touch-action: none; }
+.visit__canvas.is-hot { cursor: pointer; }
+.visit__canvas.is-dragging { cursor: grabbing; }
+
+.visit__status {
+  position: absolute; left: 20px; top: 20px; max-width: min(420px, calc(100% - 180px));
+  background: var(--white); padding: 10px 16px; font-size: 16px;
+}
+.visit__status:empty, .has-card .visit__status { display: none; }
+
+.visit__tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.visit__tag {
+  position: absolute; left: 0; top: 0; pointer-events: auto;
+  background: var(--white); padding: 8px 14px 9px; font-size: 15px; line-height: 1.2; white-space: nowrap;
+}
+.visit__tag:hover, .visit__tag:focus-visible, .visit__tag.is-chosen { background: var(--pink); }
+.visit [hidden] { display: none; }
+
+.visit__full, .visit__views button { min-height: 44px; padding: 0 16px; font-size: 16px; background: var(--white); transition: background .3s; }
+.visit__full { position: absolute; right: 20px; top: 20px; }
+.visit__views { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; background: var(--white); max-width: calc(100% - 24px); }
+.visit__views button { white-space: nowrap; }
+.visit__views button:hover, .visit__full:hover { background: var(--pink-soft); }
+.visit__views button[aria-current="true"] { background: var(--pink); }
+.is-static .visit__views, .is-static .visit__full { display: none; }
+
+.visit__card {
+  position: absolute; left: 20px; top: 50%; transform: translateY(-50%);
+  width: min(380px, 42%); max-height: calc(100% - 40px); overflow: auto;
+  background: var(--white); padding: 32px 30px 30px;
+}
+.visit__name { font-size: clamp(24px, 2.4vw, 32px); font-weight: 500; line-height: 1.15; padding-right: 36px; outline: none; }
+.visit__role { margin-top: 6px; font-size: 16px; }
+.visit__text { margin-top: 16px; font-size: 17px; line-height: 1.4; }
+.visit__skills { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.visit__skills li { background: var(--pink-soft); padding: 5px 12px 6px; font-size: 15px; }
+.visit__actions { display: flex; align-items: center; gap: 4px; margin-top: 28px; }
+.visit__choose { margin-right: auto; }
+.visit__prev, .visit__next { width: 44px; height: 44px; font-size: 22px; }
+.visit__prev:hover, .visit__next:hover { background: var(--pink-soft); }
+.visit__close { position: absolute; right: 14px; top: 20px; width: 44px; height: 44px; }
+.visit__close i { position: absolute; left: 12px; right: 12px; top: 21px; height: 2px; background: var(--ink); transform: rotate(45deg); }
+.visit__close i + i { transform: rotate(-45deg); }
+
+.visit__team { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--ink); }
+.visit__member { padding: 22px 6px; text-align: left; font-size: clamp(18px, 1.8vw, 23px); line-height: 1.2; transition: background .3s, padding .6s var(--ease-out); }
+.visit__member:hover { background: var(--pink-soft); padding-left: 20px; }
+.visit__member[aria-pressed="true"] { background: var(--pink); padding-left: 20px; }
+
+.choice { margin-top: 40px; background: var(--pink-soft); padding: 26px 28px; outline: none; font-size: clamp(19px, 1.8vw, 23px); }
+.choice strong { font-weight: 600; }
+.choice__links { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 12px; font-size: 17.5px; }
+.choice .link { background-size: 100% 2px; }
+.choice .link:hover { color: inherit; background-size: 100% 100%; }
+
+@media (max-width: 760px) {
+  .visit__frame { height: min(80vh, 660px); height: min(80svh, 660px); margin: 0 calc(var(--gutter) * -1); }
+  .visit__full { right: 12px; top: 12px; }
+  .visit__status { left: 12px; top: 12px; }
+  .visit__views { bottom: 12px; overflow-x: auto; }
+  .visit__views button { padding: 0 10px; font-size: 15px; flex: none; }
+  .has-card .visit__views { display: none; }
+  .visit__card { left: 0; right: 0; bottom: 0; top: auto; transform: none; width: auto; max-height: 56%; padding: 22px 20px 20px; }
+  .visit__close { right: 8px; top: 10px; }
+  .visit__text { margin-top: 10px; font-size: 16px; }
+  .visit__skills { margin-top: 14px; }
+  .visit__actions { margin-top: 18px; }
+  .visit__tag { font-size: 14px; padding: 7px 10px 8px; }
+  .visit__team { grid-template-columns: 1fr; }
+  .visit__member { padding: 18px 0; }
+  .visit__member + .visit__member { border-top: 1px solid rgba(10,10,10,.15); }
+}
