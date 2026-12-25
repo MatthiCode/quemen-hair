@@ -63,6 +63,7 @@ window.createDryer3D = async function createDryer3D(canvas, options) {
   renderer.toneMapping = T.NeutralToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;   // les ombres ne sont recalculées que si une pièce ou la vue bouge
   const scene = new T.Scene();
   const FOV = 22, TAN = Math.tan((FOV * Math.PI) / 360);
   const camera = new T.PerspectiveCamera(FOV, 1, 0.1, 100);
@@ -90,7 +91,7 @@ window.createDryer3D = async function createDryer3D(canvas, options) {
   const sun = new T.DirectionalLight("#fffaf4", 1.5);
   sun.position.set(-3, 7, 6);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.setScalar(window.innerWidth < 900 ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -3.6, right: 3.6, top: 3.6, bottom: -3.6, near: 1, far: 18 });
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.012; sun.shadow.radius = 3;
   scene.add(sun);
@@ -358,7 +359,7 @@ window.createDryer3D = async function createDryer3D(canvas, options) {
     { t: "Air froid", g: "froid", at: [0, 25.4, 229], dir: up, len: 30, q: [10.2, 10.85], tel: 1 },
     { t: "Écran", g: "ecran", at: [8, 22, 128], dir: [-1, 0], len: 44, q: [10.2, 10.85], tel: 1 },
     { t: "Marche et réglages", g: "marche", at: [5, 25, 101], dir: [-1, 0], len: 44, q: [10.2, 10.85], tel: 1 },
-    { t: "Corps rainuré", g: "coque", at: [-21, 5, 222], dir: up, len: 70, q: [10.2, 10.85], tel: 1 },
+    { t: "Corps rainuré", g: "coque", at: [-21, 5, 222], dir: up, len: 70, q: [10.2, 10.85] },
     { t: "Poignée", g: "coque", at: [-14.5, 12, 88], dir: [1, 0], len: 44, q: [10.2, 10.85], tel: 1 },
     { t: "Embout", g: "concentrateur", at: [0, 35, 12], dir: up, len: 36, q: [12.2, 12.74], tel: 1 },
     { t: "Bague aimantée", g: "bague", at: [0, -48, AXE + 33], dir: up, len: 82, q: [12.2, 12.74], tel: 1 },
@@ -375,7 +376,7 @@ window.createDryer3D = async function createDryer3D(canvas, options) {
   ];
 
   /* ---------------------------------------------------------- Une image */
-  let W = 1, H = 1, spin = 0, time = 0;
+  let W = 1, H = 1, spin = 0, time = 0, lift = 0, sharp = 1, seen = "";
   const sway = { x: 0, y: 0, tx: 0, ty: 0 };
   const tmp = new T.Vector3();
   const isTall = () => W / H < 0.95;
@@ -386,8 +387,9 @@ window.createDryer3D = async function createDryer3D(canvas, options) {
     helice.rotation.y = spin;
 
     const S = shotTracks[isTall() ? "tall" : "wide"];
-    const [ty, tz] = S.cible(q), [vw, vh] = S.vue(q), [l, haut, r, b] = S.cadre(q), roll = S.roll(q) * D;
-    const t = H < 560 && !isTall() ? Math.max(haut, 0.2) : haut;   // téléphone couché : place pour les étiquettes
+    const [ty, tz] = S.cible(q), [vw, vh] = S.vue(q), [l, haut, r, bas] = S.cadre(q), roll = S.roll(q) * D;
+    let t = H < 560 && !isTall() ? Math.max(haut, 0.2) : haut, b = bas;   // téléphone couché : place pour les étiquettes
+    if (isTall()) { const k = lift * (1 - smooth(1, 2.15, q)); t += k; b += k * 0.45; }   // ouverture : sous le texte
     root.rotation.set(S.pitch(q) * D + sway.y, S.yaw(q) * D + sway.x, roll);
     model.rotation.x = -Math.PI / 2;
     model.position.set(0, -tz, ty);                    // la cible vient à l'origine
@@ -428,8 +430,9 @@ window.createDryer3D = async function createDryer3D(canvas, options) {
 
   function resize(w, h) {
     W = w; H = h;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 700 ? 2 : 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 700 ? 2 : 1.75) * sharp);
     renderer.setSize(w, h, false);
+    seen = "";
   }
 
   // dessine l'instant q ; renvoie true tant que quelque chose bouge tout seul
@@ -444,12 +447,19 @@ window.createDryer3D = async function createDryer3D(canvas, options) {
     }
     pose(q);
     if (blow(q, reduceMotion ? 1.3 : time) && !reduceMotion) alive = true;
+    const key = [q, sway.x, sway.y].map((v) => v.toFixed(4)).join();
+    renderer.shadowMap.needsUpdate = key !== seen; seen = key;
     renderer.render(scene, camera);
     return alive;
   }
 
   return {
     render, resize, labels,
+    // place prise par le texte d'ouverture en hauteur, en part de l'écran au-delà du cadrage prévu
+    lift(v) { lift = v; seen = ""; },
+    // finesse de l'image : 1 = pleine ; baissée si l'appareil ne suit pas
+    quality(v) { sharp = v; sun.castShadow = v > 0.6; resize(W, H); },
+    dispose() { renderer.dispose(); },
     cut: (q) => (isTall() ? coupe(q) : null),
     names: LABELS.map((e) => e.t),
     look(x, y) { sway.tx = x * 0.1; sway.ty = y * 0.05; },
