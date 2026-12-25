@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lisseur boucleur — Quemen'Hair</title>
+  <meta name="description" content="Le lisseur boucleur Quemen'Hair, pièce par pièce : une face plate pour lisser, un dos rond pour boucler.">
+  <meta name="theme-color" content="#ffffff">
+  <script>var r=document.documentElement;r.classList.add('js');try{if(!sessionStorage.getItem('qh'))r.classList.add('first-visit')}catch(e){}</script>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=4">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=4">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
+  <link rel="preload" as="script" href="vendor/three.custom.min.js">
+  <link rel="preload" as="script" href="assets/js/lisseur-boucleur.data.js?v=3">
+  <link rel="preload" as="script" href="assets/js/lisseur-boucleur3d.js?v=3">
+</head>
+<body id="top" data-page="lisseur-boucleur.html">
+
+
+  <!-- Rideau de transition entre les pages -->
+  <div class="curtain" aria-hidden="true"><span><img class="mark" src="assets/img/logo-green.svg" alt="" width="30" height="34">QUEMEN’HAIR</span></div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+  <header class="header" data-header>
+    <a href="index.html" class="logo" aria-label="Quemen'Hair — accueil"><img class="mark" src="assets/img/logo-pink.svg" alt="" width="30" height="34"><span>QUEMEN’HAIR</span></a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="index.html" class="nav__link"><span data-text="Accueil">Accueil</span></a>
+      <a href="salon.html" class="nav__link"><span data-text="Salon">Salon</span></a>
+      <a href="produits.html" class="nav__link" aria-current="page"><span data-text="Produits">Produits</span></a>
+      <a href="histoire.html" class="nav__link"><span data-text="Histoire">Histoire</span></a>
+      <a href="rejoindre.html" class="nav__link"><span data-text="Nous rejoindre">Nous rejoindre</span></a>
+    </nav>
+
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+      <i></i><i></i>
+    </button>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu__nav" aria-label="Menu mobile">
+      <a href="index.html"><span>Accueil</span></a>
+      <a href="salon.html"><span>Salon</span></a>
+      <a href="produits.html"><span>Produits</span></a>
+      <a href="histoire.html"><span>Histoire</span></a>
+      <a href="rejoindre.html"><span>Nous rejoindre</span></a>
+    </nav>
+    <a href="salon.html#rendez-vous" class="btn btn--small"><span class="btn__text">Rendez vous</span></a>
+  </div>
+
+  <main>
+    <section class="eclate" aria-label="Le lisseur boucleur, pièce par pièce">
+      <div class="eclate__rail">
+        <div class="eclate__stage">
+          <img class="eclate__poster" src="assets/img/lisseur-boucleur.webp" alt="Lisseur boucleur Quemen’Hair couleur titane, une barre ronde en deux bras" width="1200" height="1200">
+          <canvas class="eclate__canvas" aria-hidden="true"></canvas>
+          <svg class="eclate__lines" aria-hidden="true"></svg>
+          <div class="eclate__tags" aria-hidden="true"></div>
+          <p class="eclate__wait" aria-hidden="true">Chargement…</p>
+        </div>
+      </div>
+
+      <div class="eclate__chapter eclate__chapter--hero">
+        <div class="eclate__inner page-hero">
+          <h1 class="page-hero__title" data-split>Lisseur boucleur</h1>
+          <p class="page-hero__intro" data-split>Une seule barre pour lisser et pour boucler. Défilez pour voir comment elle s’ouvre.</p>
+        </div>
+      </div>
+
+      <div class="eclate__chapter eclate__chapter--long">
+        <div class="eclate__inner">
+          <h2 class="eclate__title">Plat dedans, rond dehors</h2>
+          <ul class="eclate__modes">
+            <li class="is-on"><strong>Lisser</strong><span>La mèche glisse entre les deux faces plates.</span></li>
+            <li><strong>Boucler</strong><span>Bras fermés, elle s’enroule autour du dos rond.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="eclate__chapter">
+        <div class="eclate__inner">
+          <h2 class="eclate__title">Il se rouvre tout seul</h2>
+          <p>Un ressort écarte les deux bras dès qu’on relâche la main. Pour boucler, on pousse le verrou du pouce et la barre reste fermée.</p>
+        </div>
+      </div>
+
+      <div class="eclate__chapter eclate__chapter--night">
+        <div class="eclate__inner">
+          <h2 class="eclate__title">Une chaleur qui se limite</h2>
+          <p>Dans chaque bras, une céramique de 35&nbsp;W perd de sa puissance en montant en température : elle est prévue pour ne pas dépasser 210&nbsp;°C. Un fusible est là en secours.</p>
+        </div>
+      </div>
+
+      <div class="eclate__chapter">
+        <div class="eclate__inner">
+          <h2 class="eclate__title">Tout sous le pouce</h2>
+          <p>Le mode et la température s’affichent sous le verre, le bouton est juste en dessous. Quand le halo est allumé, la barre est chaude.</p>
+        </div>
+      </div>
+
+      <div class="eclate__chapter">
+        <div class="eclate__inner">
+          <h2 class="eclate__title">Un étui pour le ranger</h2>
+          <p>Une fois débranché, il se glisse dans son étui en silicone sans attendre que la barre refroidisse.</p>
+        </div>
+      </div>
+
+      <div class="eclate__chapter eclate__chapter--long eclate__chapter--open">
+        <div class="eclate__inner">
+          <h2 class="eclate__title">Deux bras, une charnière</h2>
+          <p>Les pièces chauffantes sont les mêmes des deux côtés. Tout le reste tient dans une barre de 36&nbsp;mm.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block page-end">
+      <div class="split">
+        <h2 class="title" data-split>En chiffres</h2>
+        <dl class="specs">
+          <div data-fade><dt>Usage</dt><dd>Lisser et boucler</dd></div>
+          <div data-fade><dt>Chauffe</dt><dd>2 × 35 W, céramique limitée à 210 °C</dd></div>
+          <div data-fade><dt>Barre</dt><dd>10 cm chauffants, 36 mm de diamètre</dd></div>
+          <div data-fade><dt>Poids</dt><dd>410 g sans le cordon ni l’étui</dd></div>
+        </dl>
+      </div>
+      <p class="price" data-fade><strong>99 €</strong><span>TTC, avec l’étui en silicone</span></p>
+      <div class="cta cta--left eclate__cta">
+        <a href="salon.html#rendez-vous" class="btn" data-magnetic><span class="btn__text">Prendre rendez vous</span></a>
+        <a href="produits.html" class="link">Tous les produits</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__col">
+        <img class="mark mark--footer" src="assets/img/logo-pink.svg" alt="" width="30" height="34">
+        <p class="footer__logo">QUEMEN’HAIR</p>
+        <p class="footer__tag">À en tomber par terre</p>
+      </div>
+      <div class="footer__col">
+        <h2 class="footer__title">Rendez vous</h2>
+        <p><a href="tel:+33000000000" class="link">00 00 00 00 00</a></p>
+        <p><a href="mailto:contact@quemenhair.fr" class="link">contact@quemenhair.fr</a></p>
+      </div>
+      <div class="footer__col">
+        <h2 class="footer__title">Nous rejoindre</h2>
+        <p>Envie de rejoindre l’équipe ?<br><a href="rejoindre.html" class="link">Écrivez-nous</a></p>
+      </div>
+    </div>
+    <p class="footer__legal">© <span id="year">2026</span> Quemen’Hair — Tous droits réservés</p>
+  </footer>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/SplitText.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="assets/js/main.js?v=6"></script>
+  <script>
+    window.QH_PRODUIT = {
+      slug: "lisseur-boucleur",
+      // couleur de fond de chaque chapitre
+      tints: [[251, 228, 253], [255, 255, 255], [251, 228, 253], [10, 10, 10], [255, 255, 255], [255, 255, 255], [251, 228, 253]],
+      // avancée du défilement où l'on passe à l'usage suivant de la liste
+      modes: [2.56],
+      // image d'attente : largeur couverte en mm, puis cadre et vue de la première prise (comme dans la scène)
+      poster: { k: 380, large: [[0.42, 0.08, 1, 1], [230, 330]], haut: [[0, 0.3, 1, 0.96], [190, 330]] },
+    };
+  </script>
+  <script src="assets/js/produit3d.js?v=3"></script>
+</body>
+</html>

@@ -1,13 +1,13 @@
 /* ============================================================
    QUEMEN'HAIR — sèche-cheveux 3D qui s'ouvre au défilement (three.js)
-   Chargé à la demande par seche-cheveux.js, avec seche-cheveux.data.js.
+   Chargé à la demande par produit3d.js, avec seche-cheveux.data.js.
 
    Repère du modèle, en mm : l'air sort vers -y, le haut est en +z.
    Le temps de la scène s'appelle q. Pour le chapitre n (0 = ouverture) :
      de 2n   à 2n+1 : le texte du chapitre est en place
      de 2n+1 à 2n+2 : passage au chapitre suivant
    ============================================================ */
-window.createDryer3D = async function createDryer3D(canvas, options) {
+window.createProduit3D = async function createProduit3D(canvas, options) {
   "use strict";
 
   const T = window.THREE, SRC = window.QH_DRYER;

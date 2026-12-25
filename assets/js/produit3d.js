@@ -1,24 +1,25 @@
 /* ============================================================
-   QUEMEN'HAIR — page du sèche-cheveux : le défilement pilote la 3D
+   QUEMEN'HAIR — page d'un produit : le défilement pilote la 3D
+   Réglages propres au produit : window.QH_PRODUIT, dans la page.
    ============================================================ */
 (() => {
   "use strict";
 
   const $ = (s, c = document) => c.querySelector(s);
-  const show = $(".dryer");
+  const show = $(".eclate");
   if (!show) return;
 
-  const stage = $(".dryer__stage", show);
-  let canvas = $(".dryer__canvas", show);
-  const poster = $(".dryer__poster", show), intro = $(".page-hero__intro", show);
-  const chapters = [...show.querySelectorAll(".dryer__chapter")];
-  const inners = chapters.map((c) => $(".dryer__inner", c));
-  const modes = [...show.querySelectorAll(".dryer__modes li")];
+  const stage = $(".eclate__stage", show);
+  let canvas = $(".eclate__canvas", show);
+  const poster = $(".eclate__poster", show), intro = $(".page-hero__intro", show);
+  const chapters = [...show.querySelectorAll(".eclate__chapter")];
+  const inners = chapters.map((c) => $(".eclate__inner", c));
+  const modes = [...show.querySelectorAll(".eclate__modes li")];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const NIGHT = chapters.findIndex((c) => c.classList.contains("dryer__chapter--night"));
+  const NIGHT = chapters.findIndex((c) => c.classList.contains("eclate__chapter--night"));
 
-  // couleur de fond de chaque chapitre
-  const TINTS = [[251, 228, 253], [255, 255, 255], [255, 255, 255], [251, 228, 253], [10, 10, 10], [255, 255, 255], [251, 228, 253]];
+  const { slug, tints: TINTS, modes: SEUILS, poster: POSE } = window.QH_PRODUIT;
+
   // ?rendu=3d ou ?rendu=images impose un mode, pour vérifier la page
   const forced = new URLSearchParams(location.search).get("rendu");
 
@@ -31,6 +32,7 @@
     show.classList.remove("is-live", "is-ready");
     show.classList.add("is-static");
     inners.forEach((el) => { el.style.opacity = el.style.visibility = el.style.transform = ""; });
+    poster.removeAttribute("style");
     window.ScrollTrigger && window.ScrollTrigger.refresh();
   };
 
@@ -74,7 +76,7 @@
     stage.classList.toggle("is-night", Math.abs(q - 2 * NIGHT - 0.5) < 1);
   }
   function mode(q) {
-    const k = q < 4.4 ? 0 : q < 4.8 ? 1 : 2;
+    const k = SEUILS.filter((v) => q >= v).length;
     modes.forEach((li, i) => li.classList.toggle("is-on", i === k));
   }
 
@@ -85,7 +87,7 @@
   }
 
   /* ---------------------------------------------------------- Étiquettes */
-  const svg = $(".dryer__lines", show), tags = $(".dryer__tags", show);
+  const svg = $(".eclate__lines", show), tags = $(".eclate__tags", show);
   let marks = [];
   function drawLabels(q) {
     scene.labels(q).forEach((p, i) => {
@@ -150,9 +152,9 @@
     H = stage.clientHeight;
     // en hauteur, l'appareil commence sous le texte d'ouverture (même calcul que dans la scène)
     const W = stage.clientWidth, tall = isTall(), lift = tall ? Math.max(0, (intro.offsetTop + intro.offsetHeight) / H - 0.27) : 0;
-    const top = 0.3 + lift, end = 0.94 + lift * 0.45;
-    poster.style.width = tall ? `${340 * Math.min(W / 215, ((end - top) * H) / 285)}px` : "";
-    poster.style.top = tall ? `${(top + end) * 50}%` : "";
+    const [[l, t, r, b], [vw, vh]] = tall ? POSE.haut : POSE.large, top = t + lift, end = b + lift * 0.45;
+    poster.style.width = `${POSE.k * Math.min(((r - l) * W) / vw, ((end - top) * H) / vh)}px`;
+    poster.style.left = `${(l + r) * 50}%`; poster.style.top = `${(top + end) * 50}%`;
     if (scene) scene.lift(lift);
     if (!scene) { texts(); return; }
     scene.resize(stage.clientWidth, H);
@@ -177,7 +179,7 @@
     tags.textContent = svg.textContent = "";
     marks = s.names.map((name) => {
       const tag = document.createElement("span"), line = document.createElementNS(NS, "line"), dot = document.createElementNS(NS, "circle");
-      tag.className = "dryer__tag"; tag.textContent = name; tag.style.opacity = 0; line.style.opacity = dot.style.opacity = 0;
+      tag.className = "eclate__tag"; tag.textContent = name; tag.style.opacity = 0; line.style.opacity = dot.style.opacity = 0;
       dot.setAttribute("r", 3);
       tags.append(tag); svg.append(line, dot);
       return { tag, line, dot };
@@ -187,15 +189,15 @@
     show.classList.add("is-ready");
   }
 
-  const V = "?v=2";
+  const V = "?v=3";
   let onImages = false;
   function images() {
     if (onImages) return;
     onImages = true; watch = null;
     // un canvas déjà utilisé en 3D ne peut pas repasser en 2D ; l'ancien reste affiché jusqu'à l'arrivée des images
     const fresh = canvas.cloneNode(false); fresh.removeAttribute("style");
-    script(`assets/js/seche-cheveux.images.js${V}`)
-      .then(() => window.createDryerImages(fresh, { onload: () => { dirty = true; wake(); } }))
+    Promise.all([script(`assets/js/produit3d.images.js${V}`), script(`assets/js/${slug}.images.js${V}`)])
+      .then(() => window.createProduitImages(fresh, { slug, onload: () => { dirty = true; wake(); } }))
       .then((s) => {
         if (scene) scene.dispose();
         canvas.replaceWith(fresh); canvas = fresh;
@@ -204,8 +206,8 @@
   }
 
   async function threeD() {
-    await Promise.all([script("vendor/three.custom.min.js"), script(`assets/js/seche-cheveux.data.js${V}`), script(`assets/js/seche-cheveux3d.js${V}`)]);
-    const s = await window.createDryer3D(canvas, { reduceMotion });
+    await Promise.all([script("vendor/three.custom.min.js"), script(`assets/js/${slug}.data.js${V}`), script(`assets/js/${slug}3d.js${V}`)]);
+    const s = await window.createProduit3D(canvas, { reduceMotion });
     canvas.addEventListener("webglcontextlost", () => images(), { once: true });
     // toutes les pièces passent une fois au dessin avant d'apparaître : pas d'à-coup au premier défilement
     s.resize(64, 64);
