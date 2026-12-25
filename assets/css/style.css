@@ -600,3 +600,101 @@ figure { margin: 0; }
   .visit__member { padding: 18px 0; }
   .visit__member + .visit__member { border-top: 1px solid rgba(10,10,10,.15); }
 }
+
+/* ------------------------------------------------------------
+   Sèche-cheveux : la 3D s'ouvre au défilement
+   ------------------------------------------------------------ */
+.dryer { position: relative; }
+.dryer__stage { background: var(--pink-soft); overflow: hidden; }
+.dryer__title { font-size: clamp(30px, 3.7vw, 52px); font-weight: 500; line-height: 1.08; letter-spacing: -.01em; text-wrap: balance; }
+.dryer__inner p { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.42; }
+.dryer__title + p { margin-top: 22px; }
+.dryer__modes { list-style: none; margin-top: 30px; }
+.dryer__modes li { padding: 14px 0 16px; border-top: 1px solid rgba(10,10,10,.18); }
+.dryer__modes strong { display: inline-block; font-weight: 500; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.25; background: linear-gradient(var(--pink), var(--pink)) 0 88% / 0 9px no-repeat; transition: background-size .6s var(--ease-out); }
+.dryer__modes .is-on strong { background-size: 100% 9px; }
+.dryer__modes span { display: block; margin-top: 3px; font-size: 17px; line-height: 1.35; }
+
+/* 3D active : scène fixe, textes par-dessus */
+.is-live .dryer__rail { position: absolute; inset: 0; }
+.is-live .dryer__stage { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.is-live .dryer__chapter { position: relative; height: 210vh; height: 210svh; pointer-events: none; }
+.is-live .dryer__chapter--hero { height: 135vh; height: 135svh; }
+.is-live .dryer__chapter--long { height: 320vh; height: 320svh; }
+.is-live .dryer__inner { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0 var(--gutter); display: flex; flex-direction: column; justify-content: center; }
+.is-live .dryer__inner > * { max-width: min(430px, 34vw); }
+.is-live .dryer__chapter--hero .dryer__inner { justify-content: flex-start; padding-top: calc(var(--header-h) + clamp(40px, 9vh, 100px)); }
+.is-live .dryer__chapter--hero .page-hero__title { max-width: 6em; }
+.is-live .dryer__chapter--open .dryer__inner { justify-content: flex-end; align-items: flex-end; padding-bottom: clamp(40px, 9vh, 90px); }
+.is-live .dryer__chapter--open .dryer__inner > * { width: min(430px, 34vw); }
+.is-live .dryer__chapter--night { color: var(--white); }
+
+.dryer__canvas, .dryer__lines, .dryer__tags { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
+.is-live .dryer__canvas, .is-live .dryer__lines, .is-live .dryer__tags { display: block; }
+.dryer__canvas { opacity: 0; transition: opacity .7s; }
+.is-ready .dryer__canvas { opacity: 1; }
+.dryer__lines line { stroke: var(--ink); stroke-width: 1; }
+.dryer__lines circle { fill: var(--ink); }
+.dryer__tag { position: absolute; left: 0; top: 0; padding: 5px 8px 6px; font-size: 16px; line-height: 1.2; white-space: nowrap; }
+.is-night .dryer__lines line { stroke: var(--white); }
+.is-night .dryer__lines circle { fill: var(--white); }
+.is-night .dryer__tag { color: var(--white); }
+
+/* Image d'attente, calée sur la première vue de la 3D */
+.dryer__poster { position: absolute; left: 71%; top: 54%; width: min(78.9vw, 104.3vh); width: min(78.9vw, 104.3svh); max-width: none; height: auto; transform: translate(-50%, -50%); transition: opacity .4s .3s; }
+.is-ready .dryer__poster { opacity: 0; }
+
+/* Sans 3D : photo puis textes */
+.dryer:not(.is-live) .dryer__poster { position: static; transform: none; margin: 0 auto; width: min(620px, 90vw); height: auto; padding-top: var(--header-h); }
+.dryer:not(.is-live) .dryer__chapter:not(.dryer__chapter--hero) { padding: clamp(60px, 8vw, 110px) var(--gutter) 0; max-width: 760px; }
+
+.specs > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; padding: 20px 0 22px; border-top: 1px solid var(--ink); }
+.specs > div:last-child { border-bottom: 1px solid var(--ink); }
+.specs dt { font-size: 17px; line-height: 1.7; }
+.specs dd { font-size: clamp(20px, 2vw, 27px); line-height: 1.25; }
+.dryer__cta { align-items: center; flex-wrap: wrap; gap: 24px 40px; }
+.dryer__cta .link { font-size: 17.5px; background-size: 100% 2px; padding-bottom: 3px; }
+.dryer__cta .link:hover { color: inherit; background-size: 100% 100%; }
+
+/* Accès depuis la page Produits */
+.feature { position: relative; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); align-items: center; gap: 24px; background: var(--pink-soft); overflow: hidden; }
+.feature__text { display: block; padding: 40px 0 40px clamp(24px, 3.4vw, 48px); }
+.feature__name { display: block; font-weight: 500; font-size: clamp(32px, 4vw, 56px); line-height: 1.05; }
+.feature__desc { display: block; margin-top: 18px; font-size: 17.5px; line-height: 1.4; max-width: 340px; }
+.feature__more { display: inline-block; margin-top: 28px; padding-bottom: 3px; font-size: 17.5px; background: linear-gradient(var(--pink), var(--pink)) 0 100% / 100% 3px no-repeat; transition: background-size .5s var(--ease-out); }
+.feature:hover .feature__more { background-size: 100% 100%; }
+.feature img { width: 100%; height: auto; transition: transform 1.2s var(--ease-out); }
+.feature:hover img { transform: scale(1.03); }
+
+@media (max-width: 900px) {
+  .feature { grid-template-columns: 1fr; gap: 0; }
+  .feature__text { padding: 32px 22px 0; }
+}
+/* Téléphone couché */
+@media (max-height: 560px) and (min-aspect-ratio: 95/100) {
+  .is-live .dryer__chapter--hero .dryer__inner { padding-top: calc(var(--header-h) + 16px); }
+  .is-live .dryer__chapter--hero .page-hero__title { font-size: 48px; }
+  .is-live .dryer__chapter--hero .page-hero__intro { margin-top: 18px; }
+  .dryer__title { font-size: 27px; }
+  .dryer__title + p, .dryer__modes { margin-top: 12px; }
+  .dryer__modes li { padding: 7px 0 8px; }
+  .dryer__inner p, .dryer__modes span { font-size: 15.5px; }
+  .is-live .dryer__modes li:not(.is-on) span { display: none; }
+  .dryer__tag { font-size: 14px; }
+}
+/* Écran en hauteur : la 3D en haut, le texte en bas (même seuil que dans seche-cheveux3d.js) */
+@media (max-aspect-ratio: 95/100) {
+  .is-live .dryer__inner { justify-content: flex-start; padding-top: 59vh; padding-top: 59svh; }
+  .is-live .dryer__chapter--long .dryer__inner { padding-top: 53vh; padding-top: 53svh; }
+  .is-live .dryer__inner > *, .is-live .dryer__chapter--open .dryer__inner > * { max-width: 520px; width: auto; }
+  .is-live .dryer__chapter--hero .dryer__inner { padding-top: calc(var(--header-h) + 28px); }
+  .is-live .dryer__chapter--hero .page-hero__intro { margin-top: 18px; }
+  .is-live .dryer__chapter--open .dryer__inner { justify-content: flex-end; align-items: flex-start; padding: 0 var(--gutter) 5vh; }
+  .dryer__title { font-size: clamp(27px, 7.4vw, 44px); }
+  .dryer__title + p { margin-top: 14px; }
+  .dryer__modes { margin-top: 16px; }
+  .dryer__modes li { padding: 9px 0 10px; }
+  .dryer__modes span { font-size: 16px; }
+  .dryer__tag { font-size: 14px; padding: 4px 6px 5px; }
+  .is-live .dryer__poster { left: 50%; top: 62%; width: min(158.1vw, 76.35vh); width: min(158.1vw, 76.35svh); }
+}
